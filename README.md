@@ -22,9 +22,9 @@ The library consits of three classes, namely `Arid`, `Cluster` and `Result`.
 `Arid` stands for authorship record identifier.
 The library assumes that each authorship record can be identified by a unique string which is stored in an `Arid` object.
 The `Cluster` class represents a cluster, eighter from the theoretical (correct) or empirical (computed) clusters.
-A `Cluster` object basically contains the list of `Arid` objects that form the correspondning cluster.
+A `Cluster` object basically contains the list of `Arid` objects that form the corresponding cluster.
 The `Result` class contains the representation of all theoretical (correct) and empirical (computed) clusters.
-These are passed in as two list consiting of `Cluster` objects, representing the individual clusters.
+These are passed in as two list consisting of `Cluster` objects, representing the individual clusters.
 After the creation of a `Result` object, the evaluation metrics can be computed based on that object.
 
 # Minimal example
