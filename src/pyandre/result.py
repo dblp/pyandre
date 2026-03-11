@@ -226,7 +226,7 @@ class Result:
         pp = self.compute_pairwise_precision()
         pr = self.compute_pairwise_recall()
         pf1 = None
-        if pp is not None and pr is not None:
+        if pp is not None and pr is not None and (pp + pr) != 0:
             pf1 = (2 * pp * pr) / (pp + pr)
         return pf1
 
@@ -296,13 +296,15 @@ class Result:
         cr = a / (a + b)
         return cr
 
-    def compute_cluster_f1(self) -> float:
+    def compute_cluster_f1(self) -> float | None:
         """
         Compute and return the cluster F1 of this result.
         """
         cp = self.compute_cluster_precision()
         cr = self.compute_cluster_recall()
-        cf1 = (2 * cp * cr) / (cp + cr)
+        cf1 = None
+        if (cp + cr) != 0:
+            cf1 = (2 * cp * cr) / (cp + cr)
         return cf1
 
     def compute_ratio_of_cluster_size(self) -> float:
@@ -400,7 +402,7 @@ class Result:
             br += wr * (nir / nj)
         return br
 
-    def compute_bfa(self, alpha: float = 0.5) -> float:
+    def compute_bfa(self, alpha: float = 0.5) -> float | None:
         """
         Compute and return the B-Cubed F alpha (bFa) of this result.
 
@@ -409,5 +411,7 @@ class Result:
         """
         bp = self.compute_bp()
         br = self.compute_br()
-        bfa = 1 / ((alpha / bp) + ((1 - alpha) / br))
+        bfa = None
+        if bp != 0 and br != 0:
+            bfa = 1 / ((alpha / bp) + ((1 - alpha) / br))
         return bfa
